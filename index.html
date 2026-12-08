@@ -846,6 +846,77 @@ body {
   }
   }
   
+/* CORREÇÃO: MOSTRAR O FINAL COMPLETO DA PÁGINA */
+
+@media (max-width: 700px),
+       (orientation: landscape) and (max-height: 500px) {
+
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    display: block;
+  }
+
+  .screen {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    max-height: none;
+    aspect-ratio: auto;
+    overflow: visible;
+    grid-template-rows: auto auto auto;
+  }
+
+  .main {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .side,
+  .center {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .center {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modulebar {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 65px;
+  }
+
+  .gallery {
+    flex: 0 0 auto;
+    height: auto;
+    overflow: visible;
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(130px, auto);
+  }
+
+  .gallery .tile {
+    min-height: 130px;
+  }
+
+  .footer {
+    height: auto;
+    min-height: 55px;
+    overflow: visible;
+  }
+  }
+    
 </style>
 </head>
 <body>
