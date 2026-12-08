@@ -921,6 +921,347 @@ body {
     font-size: clamp(10px, 2.4vh, 14px);
   }
 
+/* =====================================
+   NEXUS CONDOMÍNIO — MODO RESPONSIVO
+   ===================================== */
+
+@media (max-width: 700px) {
+
+  html, body {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+  }
+
+  body {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .screen {
+    width: 100%;
+    max-height: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    aspect-ratio: auto;
+    overflow: visible;
+    grid-template-rows: auto 1fr auto;
+    box-shadow: none;
+  }
+
+  /* Cabeçalho */
+  .header {
+    min-height: 105px;
+    height: auto;
+    padding: 12px 4%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brand {
+    width: 100%;
+    flex: 1 1 100%;
+    gap: 10px;
+  }
+
+  .nx {
+    font-size: 32px;
+    letter-spacing: -3px;
+  }
+
+  .brand-sep {
+    height: 35px;
+    margin: 0 5px;
+  }
+
+  .brand-name {
+    font-size: 23px;
+  }
+
+  .brand-name small {
+    font-size: 10px;
+    margin-top: 4px;
+  }
+
+  .user {
+    margin-left: 0;
+    padding: 5px 0;
+    height: auto;
+    border: 0;
+    gap: 8px;
+  }
+
+  .user-icon {
+    font-size: 20px;
+  }
+
+  .user-label {
+    font-size: 11px;
+  }
+
+  .user-label strong {
+    font-size: 14px;
+  }
+
+  .logout {
+    margin-left: auto;
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .logout span {
+    font-size: 19px;
+  }
+
+  /* Organização vertical */
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+    overflow: visible;
+  }
+
+  .side {
+    gap: 12px;
+  }
+
+  .panel {
+    border-radius: 10px;
+  }
+
+  .panel-title {
+    min-height: 42px;
+    height: auto;
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+
+  .panel-title .ico {
+    font-size: 20px;
+  }
+
+  /* Calendário */
+  .calendar {
+    height: 280px;
+  }
+
+  .month {
+    min-height: 38px;
+    font-size: 13px;
+  }
+
+  .week {
+    min-height: 30px;
+    font-size: 12px;
+  }
+
+  .days {
+    min-height: 190px;
+  }
+
+  .days button {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  /* Reservas */
+  .reservations {
+    height: 180px;
+  }
+
+  .reservations .panel-title {
+    font-size: 13px;
+  }
+
+  .reservation {
+    min-height: 35px;
+    font-size: 13px;
+  }
+
+  .reservation .ico {
+    font-size: 20px;
+  }
+
+  /* Sete módulos */
+  .center {
+    height: auto;
+    overflow: visible;
+    gap: 12px;
+  }
+
+  .modulebar {
+    height: auto;
+    flex: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 10px;
+  }
+
+  .module {
+    min-height: 90px;
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+
+  .module .ico {
+    font-size: 25px;
+  }
+
+  /* Quinze espaços */
+  .gallery {
+    width: 100%;
+    height: auto;
+    flex: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: 135px;
+    gap: 9px;
+    overflow: visible;
+  }
+
+  .gallery .tile {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .tile {
+    border-radius: 9px;
+  }
+
+  .tile-label {
+    height: 30%;
+    font-size: 12px;
+  }
+
+  .tile-label .ico {
+    font-size: 19px;
+  }
+
+  /* Avisos */
+  .right .notice {
+    height: auto;
+    min-height: 210px;
+  }
+
+  .notice-body h3 {
+    font-size: 14px;
+  }
+
+  .notice-body p {
+    font-size: 13px;
+  }
+
+  .notice-date {
+    font-size: 12px;
+  }
+
+  /* Telefones */
+  .right .phones {
+    height: auto;
+    min-height: 240px;
+  }
+
+  .phone {
+    min-height: 45px;
+    font-size: 13px;
+  }
+
+  .phone .ico {
+    font-size: 20px;
+  }
+
+  /* Rodapé */
+  .footer {
+    min-height: 55px;
+    font-size: 12px;
+  }
+  }
+
+  
+/* =====================================
+   NEXUS — CELULAR NA HORIZONTAL
+   ===================================== */
+
+@media (orientation: landscape) and (max-height: 500px) {
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    display: block;
+    overflow: hidden;
+  }
+
+  .screen {
+    width: 100vw;
+    height: 100vh;
+    height: 100svh;
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    grid-template-rows: 14% minmax(0, 1fr) 7%;
+    margin: 0;
+  }
+
+  .header {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 3px 1.2%;
+    gap: 5px;
+    overflow: visible;
+    align-items: center;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .nx {
+    font-size: clamp(20px, 5vh, 30px);
+  }
+
+  .brand-name {
+    font-size: clamp(14px, 3.5vh, 21px);
+  }
+
+  .brand-name small {
+    font-size: clamp(8px, 1.8vh, 11px);
+  }
+
+  .brand-sep {
+    height: 70%;
+    margin: 0 3px;
+  }
+
+  .user {
+    min-width: 0;
+    height: auto;
+    margin-left: auto;
+    padding: 2px 5px;
+    gap: 5px;
+  }
+
+  .user-icon {
+    font-size: clamp(14px, 3vh, 20px);
+  }
+
+  .user-label {
+    font-size: clamp(8px, 1.8vh, 11px);
+  }
+
+  .user-label strong {
+    font-size: clamp(10px, 2.4vh, 14px);
+  }
+
   .logout {
     margin-left: 5px;
     padding: 3px 6px;
@@ -928,64 +1269,55 @@ body {
   }
 
   .main {
-    display: grid;
     width: 100%;
-    height: auto;
     min-width: 0;
     min-height: 0;
-    grid-template-columns:
-      minmax(0, 18fr)
-      minmax(0, 64fr)
-      minmax(0, 18fr);
+    height: 100%;
+    grid-template-columns: minmax(0, 18fr) minmax(0, 64fr) minmax(0, 18fr);
     gap: .5%;
-    padding: .5%;
-    overflow: visible;
+    padding: .5% .5%;
+    overflow: hidden;
   }
 
   .side,
   .center {
     min-width: 0;
     min-height: 0;
-    height: auto;
-    overflow: visible;
+    overflow: hidden;
   }
 
   .center {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    height: 100%;
   }
 
   .modulebar {
-    flex: none;
-    height: auto;
-    min-height: 65px;
+    flex: 0 0 15%;
+    height: 15%;
   }
 
   .gallery {
-    flex: none;
+    flex: 1 1 0;
     height: auto;
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(3, minmax(90px, auto)) !important;
+    grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
     grid-auto-rows: auto;
-    overflow: visible;
+    overflow: hidden;
   }
 
   .gallery .tile {
     min-width: 0;
-    min-height: 90px;
+    min-height: 0;
   }
 
   .footer {
     width: 100%;
-    height: auto;
-    min-height: 55px;
-    padding: 5px;
-    overflow: visible;
+    min-height: 0;
+    height: 100%;
+    padding: 2px;
+    overflow: hidden;
   }
   }
   
-    
 </style>
 </head>
 <body>
