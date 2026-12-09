@@ -950,6 +950,45 @@ body {
 
 /* Celular na vertical */
 @media (max-width:700px) {
+
+  .main {
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .drawer-panel {
+    width: min(300px, 82vw);
+    max-width: 82vw;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .drawer-panel .panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .drawer-panel .calendar,
+  .drawer-panel .reservations {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .drawer-panel .days {
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .drawer-panel .days button {
+    max-width: 100%;
+  }
+  }
   .main {
     grid-template-columns:minmax(0,1fr);
   }
