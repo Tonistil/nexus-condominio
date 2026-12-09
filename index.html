@@ -748,7 +748,7 @@ body {
     min-height:0;
     aspect-ratio:auto;
     overflow:hidden;
-    grid-template-rows:14% minmax(0,1fr) 7%;
+    grid-template-rows:14% minmax(0,1fr) 10%;
     margin:0;
   }
 
@@ -869,16 +869,21 @@ body {
     min-height:0;
   }
 
-    .footer {
+      .footer {
     width:100%;
     min-height:0;
     height:100%;
-    padding:0 2px 3px;
-    align-items:flex-end;
+    padding:0 4px 2px;
+    display:flex;
+    align-items:center;
     justify-content:center;
-    font-size:clamp(10px,1.5vw,13px);
+    text-align:center;
+    white-space:normal;
+    line-height:1.1;
+    font-size:clamp(10px,1.6vw,13px);
     overflow:hidden;
-    }
+    clip-path:none;
+  }
   }
 
 </style>
