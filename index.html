@@ -884,8 +884,89 @@ body {
     overflow:hidden;
     clip-path:none;
   }
+ }
+/* ===== PAINEL LATERAL DO NX ===== */
+
+.drawer-backdrop {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:stretch;
+  background:rgba(0,20,30,.48);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .25s ease, visibility .25s ease;
+}
+
+.drawer-backdrop.aberto {
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+.drawer-panel {
+  width:clamp(280px,32vw,390px);
+  max-width:88vw;
+  height:100%;
+  max-height:100dvh;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  transform:translateX(-100%);
+  transition:transform .28s ease;
+  border-radius:0 16px 16px 0;
+  flex:0 0 auto;
+}
+
+.drawer-backdrop.aberto .drawer-panel {
+  transform:translateX(0);
+}
+
+/* O NX continua com a aparência do logotipo */
+.nx {
+  -webkit-appearance:none;
+  appearance:none;
+  border:0;
+  cursor:pointer;
+}
+
+.nx:focus-visible {
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+
+/* Painel principal: centro e coluna de avisos */
+.main {
+  grid-template-columns:minmax(0,1fr) minmax(220px,24%);
+}
+
+.center,
+.side.right {
+  min-width:0;
+}
+
+/* Celular na vertical */
+@media (max-width:700px) {
+  .main {
+    grid-template-columns:minmax(0,1fr);
   }
 
+  .drawer-panel {
+    width:min(340px,88vw);
+  }
+}
+
+/* Celular na horizontal */
+@media (orientation:landscape) and (max-height:500px) {
+  .main {
+    grid-template-columns:minmax(0,1fr) minmax(190px,24%);
+  }
+
+  .drawer-panel {
+    width: min(38vw,350px);
+  }
+}
 </style>
 </head>
 <body>
@@ -893,7 +974,10 @@ body {
 
 <header class="header">
   <div class="brand">
-    <div class="nx">NX</div>
+    <button type="button" class="nx" id="botaoPainelLateral"
+        aria-expanded="false" aria-controls="painelLateral">
+  NX
+    </button>
     <div class="brand-sep"></div>
     <div class="brand-name">
       NEXUS
@@ -916,7 +1000,8 @@ body {
 
 <main class="main">
 
-  <aside class="side">
+  <div class="drawer-backdrop" id="drawerBackdrop">
+  <aside class="side drawer-panel" id="painelLateral">
     <section class="panel calendar">
       <div class="panel-title">
         <span class="ico">▦</span>Calendário
@@ -949,7 +1034,8 @@ body {
         <div class="reservation"><span class="ico">♨</span>Churrasqueira</div>
       </div>
     </section>
-  </aside>
+    </aside>
+  </div>
 
   <section class="center">
 
