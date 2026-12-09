@@ -478,10 +478,119 @@ body {
     grid-template-rows:12.7% minmax(0,1fr) 8.8%;
     overflow:hidden;
   }
-
 }
-
   
+/* ===== NEXUS — NOVO LAYOUT PARA CELULAR VERTICAL ===== */
+
+@media (max-width:700px) and (orientation:portrait) {
+
+  .main {
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(110px,0.8fr);
+    grid-template-rows:auto minmax(0,1fr);
+    gap:6px;
+    min-height:0;
+    overflow:hidden;
+  }
+
+  /* Libera o menu e a galeria para ocupar
+     posições independentes no painel */
+  .center {
+    display:contents;
+  }
+
+  /* MENU HORIZONTAL */
+  .modulebar {
+    grid-column:1 / -1;
+    grid-row:1;
+    display:grid;
+    grid-template-columns:repeat(8,minmax(0,1fr));
+    width:100%;
+    height:auto;
+    min-height:64px;
+    max-height:76px;
+    flex:0 0 auto;
+    gap:2px;
+  }
+
+  .module {
+    min-width:0;
+    padding:4px 1px;
+    font-size:clamp(7px,2.2vw,10px);
+    text-align:center;
+  }
+
+  /* GALERIA — QUADRADOS */
+  .gallery {
+    grid-column:1;
+    grid-row:2;
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:none!important;
+    grid-auto-rows:min-content;
+    align-content:start;
+    gap:6px;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+  }
+
+  .gallery .tile {
+    width:100%;
+    height:auto;
+    min-height:0;
+    aspect-ratio:1 / 1;
+  }
+
+  .gallery .tile img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* COLUNA DIREITA */
+  .side.right {
+    grid-column:2;
+    grid-row:2;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+  }
+
+  /* CAIXAS MENORES */
+  .side.right .notice {
+    height:auto;
+    min-height:0;
+    flex:0 0 40%;
+    overflow:hidden;
+  }
+
+  .side.right .phones {
+    height:auto;
+    min-height:0;
+    flex:0 0 34%;
+    overflow:hidden;
+  }
+
+  /* ROLAGEM INTERNA */
+  .notice-body,
+  .phone-list {
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain;
+  }
+
+  }
+                                    
 
   
 /* =====================================
@@ -601,7 +710,7 @@ body {
     .modulebar {
     flex:0 0 21%;
     height:21%;
-    grid-template-columns:repeat(7,minmax(0,1fr));
+    grid-template-columns:repeat(8,minmax(0,1fr));
   }
     .module {
     min-width:0;
@@ -855,6 +964,9 @@ body {
       </a>
       <a class="module" href="#" onclick="modulo('Vagas de garagem');return false">
         <span class="ico">🚗</span>Vagas de<br>garagem
+      </a>
+      <a class="module" href="#" onclick="modulo('NEXUS Gestão');return false">
+  <span class="ico">NX</span>NEXUS<br>Gestão
       </a>
     </nav>
 
