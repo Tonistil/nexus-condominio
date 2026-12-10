@@ -1840,9 +1840,17 @@ body {
       <a class="module" href="#" onclick="modulo('Autorização');return false">
         <span class="ico">⬟</span>Autorização
       </a>
-      <a class="module" href="#" onclick="modulo('Acesso +');return false">
-        <span class="ico">◧</span>Acesso +
-      </a>
+      <div class="module-access">
+  <a class="module-access-main" href="#" onclick="modulo('Acesso');return false">
+    <span class="ico">◧</span>
+    Acesso
+  </a>
+
+  <button class="module-access-plus" type="button"
+    onclick="modulo('Registros de visitantes e prestadores')">
+    +
+  </button>
+</div>
       <a class="module" href="#" onclick="modulo('Veículos');return false">
         <span class="ico">🚘</span>Veículos
       </a>
