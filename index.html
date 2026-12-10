@@ -1873,7 +1873,27 @@ transform:scale(1.08);
 .logout:active {
   background:rgba(255,255,255,.12);
   }
-  
+  /* ===== PAINÉIS RETRÁTEIS — NEXUS ===== */
+
+.right .panel {
+  transition: height .3s ease, flex .3s ease;
+}
+
+.right .panel-title {
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.right .panel.recolhido {
+  height: auto !important;
+  flex: 0 0 auto;
+}
+
+.right .panel.recolhido .notice-body,
+.right .panel.recolhido .phone-list {
+  display: none;
+  }
   
 </style>
 </head>
@@ -2027,8 +2047,8 @@ transform:scale(1.08);
   <aside class="side right">
 
     <section class="panel notice">
-      <div class="panel-title">
-        <span class="ico">◀</span>Avisos
+      <div class="panel-title" onclick="alternarPainel(this)" role="button" tabindex="0">
+  <span class="ico">◀</span>Avisos
       </div>
 
       <div class="notice-body">
@@ -2044,8 +2064,8 @@ transform:scale(1.08);
     </section>
 
     <section class="panel phones">
-      <div class="panel-title">
-        <span class="ico">☎</span>Telefones Úteis
+      <div class="panel-title" onclick="alternarPainel(this)" role="button" tabindex="0">
+  <span class="ico">☎</span>Telefones Úteis
       </div>
 
       <div class="phone-list">
@@ -2227,6 +2247,12 @@ function modulo(nome) {
   alert('O módulo '+nome+' será conectado às funcionalidades reais na próxima etapa.');
 }
 </script>
+  <script>
+function alternarPainel(titulo) {
+  const painel = titulo.closest('.panel');
+  painel.classList.toggle('recolhido');
+}
+  </script>
 </body>
   </html>
     
