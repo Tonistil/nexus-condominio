@@ -1448,6 +1448,50 @@ body {
   border-bottom-left-radius:0 !important;
   border-bottom-right-radius:0 !important;
 }
+  /* ===== AVISOS E TELEFONES — HORIZONTAL ===== */
+
+@media (orientation:landscape) and (max-height:500px) {
+
+  .side.right {
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    overflow:hidden;
+    gap:6px;
+  }
+
+  .side.right .notice {
+    height:43%;
+    min-height:0;
+    flex:0 0 43%;
+    overflow:hidden;
+  }
+
+  .side.right .phones {
+    height:49%;
+    min-height:0;
+    flex:1 1 0;
+    overflow:hidden;
+  }
+
+  .notice-body,
+  .phone-list {
+    flex:1 1 0;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain;
+  }
+
+  .notice-body {
+    box-sizing:border-box;
+  }
+
+  .phone-list {
+    box-sizing:border-box;
+  }
+  }
   
 </style>
 </head>
