@@ -297,17 +297,18 @@ body {
   font-size:2.55cqw;
   line-height:1;
 }
-/* ===== ACESSO + — MESMO FORMATO DOS MÓDULOS ===== */
+/* ===== ACESSO + — ACABAMENTO DOS MÓDULOS ===== */
 
 .module-access {
   display:flex;
   align-items:stretch;
   min-width:0;
-  padding:0;
+  height:100%;
+  overflow:hidden;
   border-right:1px solid #a5e7e888;
   box-sizing:border-box;
   gap:2px;
-  height:100%;
+  background:linear-gradient(100deg,#004c63,#087e8b 50%,#00465d);
 }
 
 .module-access-main {
@@ -329,25 +330,17 @@ body {
   line-height:1.12;
 }
 
+.module-access-main .ico {
+  font-size:2.55cqw;
+  line-height:1;
+}
+
 .module-access-plus {
   flex:1 1 20%;
   min-width:0;
   padding:0;
   border:0;
   border-left:1px solid #a5e7e888;
-  border-radius:0;
-  background:transparent;
-  color:white;
-  font-size:1.5cqw;
-  font-weight:800;
-  cursor:pointer;
-}
-
-.module-access-plus {
-  flex:1 1 10%;
-  min-width:0;
-  padding:0;
-  border:0;
   border-radius:0;
   background:transparent;
   color:white;
