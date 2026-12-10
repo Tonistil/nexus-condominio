@@ -297,18 +297,21 @@ body {
   font-size:2.55cqw;
   line-height:1;
 }
-/* ===== ACESSO + — ACABAMENTO DOS MÓDULOS ===== */
+
+/* ===== ACESSO + — PADRÃO DEFINITIVO ===== */
 
 .module-access {
   display:flex;
   align-items:stretch;
-  min-width:0;
+  justify-content:space-between;
+  width:100%;
   height:100%;
-  overflow:hidden;
-  border-right:1px solid #a5e7e888;
+  min-width:0;
+  padding:3px;
+  gap:3px;
   box-sizing:border-box;
-  gap:2px;
-  background:linear-gradient(100deg,#004c63,#087e8b 50%,#00465d);
+  border-right:1px solid #a5e7e888;
+  background:transparent;
 }
 
 .module-access-main {
@@ -321,38 +324,42 @@ body {
   gap:5%;
   padding:2%;
   box-sizing:border-box;
-  background:transparent;
-  color:white;
+  background:#fff;
+  color:#075568;
   text-decoration:none;
   text-align:center;
   font-size:1.03cqw;
   font-weight:700;
   line-height:1.12;
+  border:1px solid #8ee4e7;
+  border-radius:.65cqw;
 }
 
 .module-access-main .ico {
   font-size:2.55cqw;
   line-height:1;
+  color:#075568;
 }
 
 .module-access-plus {
   flex:1 1 20%;
   min-width:0;
   padding:0;
-  border:0;
-  border-left:1px solid #a5e7e888;
-  border-radius:0;
-  background:transparent;
-  color:white;
+  box-sizing:border-box;
+  background:#fff;
+  color:#075568;
+  border:1px solid #8ee4e7;
+  border-radius:.65cqw;
   font-size:1.5cqw;
-  font-weight:800;
+  font-weight:900;
   cursor:pointer;
 }
 
 .module-access-main:hover,
 .module-access-plus:hover {
-  background:#13a5b0;
+  background:#e2f7f8;
 }
+  
 
 .gallery {
   display: grid !important;
