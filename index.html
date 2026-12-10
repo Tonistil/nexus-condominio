@@ -1669,6 +1669,40 @@ body {
   outline:2px solid #0796a5;
   outline-offset:2px;
   }
+  /* ===== NEXUS PREMIUM — IDENTIFICAÇÃO DOS ESPAÇOS ===== */
+
+@media (max-width:700px) and (orientation:portrait) {
+
+  .gallery .tile {
+    border-radius:14px;
+    box-shadow:
+      0 3px 9px rgba(0,45,60,.16),
+      0 1px 3px rgba(0,45,60,.10);
+  }
+
+  .gallery .tile:after {
+    height:34%;
+    background:linear-gradient(
+      100deg,
+      rgba(0,91,108,.98),
+      rgba(0,59,79,.97)
+    );
+  }
+
+  .gallery .tile .tile-label {
+    height:34%;
+    padding:2% 4%;
+    gap:3%;
+    font-size:clamp(9px,2.4vw,11px);
+    line-height:1.15;
+    font-weight:700;
+  }
+
+  .gallery .tile .tile-label .ico {
+    font-size:clamp(13px,3vw,17px);
+    min-width:20%;
+  }
+}
   
 </style>
 </head>
