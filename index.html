@@ -323,7 +323,7 @@ body {
 }
 
 
-/* ===== ACESSO + — AJUSTE FINAL ===== */
+/* ===== ACESSO + — NOVA ESTRUTURA ===== */
 
 .module-access {
   display:flex;
@@ -332,68 +332,34 @@ body {
   height:100%;
   min-width:0;
   min-height:0;
-  padding:2%;
-  gap:2px;
-  box-sizing:border-box;
   overflow:hidden;
 }
 
-.module-access-main {
-  flex:5 1 0;
+.module-access > .module {
+  flex:1 1 0;
   min-width:0;
-  min-height:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5%;
-  padding:2%;
-  box-sizing:border-box;
-  overflow:hidden;
-  background:#fff;
-  color:#075568;
-  text-decoration:none;
-  text-align:center;
-  font-family:inherit;
-  font-size:1.03cqw !important;
-  font-weight:700 !important;
-  line-height:1.12 !important;
-  white-space:nowrap;
-  border:0;
-  border-radius:.95cqw;
-  zoom:1;
-}
-
-.module-access-main .ico {
-  font-size:2.55cqw;
-  line-height:1;
-  color:#075568;
 }
 
 .module-access-plus {
-  flex:1 1 0;
+  flex:0 0 22%;
   min-width:0;
-  min-height:0;
   display:flex;
   align-items:center;
   justify-content:center;
   padding:0;
   box-sizing:border-box;
-  overflow:hidden;
-  background:#fff;
-  color:#075568;
+  background:transparent;
+  color:white;
   border:0;
-  border-radius:.95cqw;
+  border-left:1px solid #a5e7e888;
   font-family:inherit;
   font-size:1.03cqw;
   font-weight:700;
-  line-height:1.12;
   cursor:pointer;
 }
 
-.module-access-main:hover,
 .module-access-plus:hover {
-  background:#e2f7f8;
+  background:#13a5b0;
 }
   
   
@@ -2019,16 +1985,17 @@ body {
         <span class="ico">⬟</span>Autorização
       </a>
       <div class="module-access">
-  <a class="module-access-main" href="#" onclick="modulo('Acesso');return false">
-    <span class="ico">◧</span>
-    Acesso
+
+  <a class="module" href="#" onclick="modulo('Acesso');return false">
+    <span class="ico">◧</span>Acesso
   </a>
 
   <button class="module-access-plus" type="button"
     onclick="modulo('Registros de visitantes e prestadores')">
     +
   </button>
-</div>
+
+      </div>
       <a class="module" href="#" onclick="modulo('Veículos');return false">
         <span class="ico">🚘</span>Veículos
       </a>
