@@ -2096,7 +2096,32 @@ body {
     transform:translateX(0) !important;
   }
   }
+/* ===== TESTE CONTROLADO — PAINEL NX VERTICAL ===== */
 
+@media (max-width:700px) and (orientation:portrait) {
+
+  #drawerBackdrop.aberto {
+    position:fixed !important;
+    inset:0 !important;
+    width:100vw !important;
+    height:100dvh !important;
+    z-index:999999 !important;
+    display:flex !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    transform:none !important;
+  }
+
+  #drawerBackdrop.aberto #painelLateral {
+    position:relative !important;
+    transform:translateX(0) !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+
+}
+  
 </style>
 </head>
 <body>
