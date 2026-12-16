@@ -1911,7 +1911,31 @@ body {
     padding:7px 9px;
   }
   }
-  
+  /* NEXUS — CORREÇÃO DO PAINEL NX NO MODO VERTICAL */
+
+@media (max-width:700px) and (orientation:portrait) {
+
+  #drawerBackdrop {
+    position:fixed !important;
+    inset:0 !important;
+    width:100vw !important;
+    height:100vh !important;
+    height:100dvh !important;
+    z-index:2147483647 !important;
+  }
+
+  #drawerBackdrop.aberto {
+    display:flex !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+  }
+
+  #drawerBackdrop.aberto #painelLateral {
+    transform:translate3d(0,0,0) !important;
+    visibility:visible !important;
+  }
+  }
   
 </style>
 </head>
