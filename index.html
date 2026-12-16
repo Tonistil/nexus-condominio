@@ -1484,116 +1484,6 @@ body {
 }
 
 
-/* ===== NEXUS — PAINEL LATERAL NX CONSOLIDADO ===== */
-
-.drawer-panel {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  max-height: 100dvh;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  gap: 12px;
-}
-
-/* Calendário */
-.drawer-panel .calendar {
-  box-sizing: border-box;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  flex: 0 0 auto !important;
-  overflow: visible !important;
-}
-
-/* Dias do calendário */
-.drawer-panel .days {
-  display: grid !important;
-  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  flex: none !important;
-  overflow: visible !important;
-}
-
-.drawer-panel .days button {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  height: auto;
-  box-sizing: border-box;
-}
-
-/* Reservas */
-.drawer-panel .reservations {
-  box-sizing: border-box;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  flex: 0 0 auto !important;
-  overflow: visible !important;
-}
-
-.drawer-panel .reservation-list {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-}
-
-.drawer-panel .reservation {
-  min-height: 58px;
-  box-sizing: border-box;
-}
-
-/* Celular na vertical */
-@media (max-width: 700px) and (orientation: portrait) {
-  .drawer-panel {
-    width: 88vw;
-    max-width: 380px;
-    padding: 12px;
-    gap: 10px;
-  }
-
-  .drawer-panel .days {
-    grid-auto-rows: auto;
-  }
-
-  .drawer-panel .reservation {
-    min-height: 54px;
-  }
-}
-
-/* Celular na horizontal */
-@media (orientation: landscape) and (max-height: 500px) {
-  .drawer-panel {
-    width: min(42vw, 420px);
-    max-width: 88vw;
-    padding: 10px;
-    gap: 10px;
-  }
-
-  .drawer-panel .days {
-    grid-auto-rows: 27px;
-  }
-
-  .drawer-panel .days button {
-    width: 25px;
-    height: 25px;
-    aspect-ratio: auto;
-    justify-self: center;
-    font-size: 12px;
-  }
-
-  .drawer-panel .reservation {
-    min-height: 48px;
-    padding: 7px 9px;
-  }
-  }
-
 /* ===== NEXUS — BARRA DE MÓDULOS CONSOLIDADA ===== */
 
 .modulebar {
@@ -1681,19 +1571,25 @@ body {
   .modulebar .module .ico {
     font-size: 13px;
   }
-  }
+}
 
 
 /* ==========================================
-   NEXUS — PAINEL LATERAL NX CONSOLIDADO
+   NEXUS — PAINEL NX
+   CONFIGURAÇÃO ÚNICA E CONSOLIDADA
    ========================================== */
 
-.drawer-backdrop {
+/* Fundo e área de abertura */
+#drawerBackdrop {
   position:fixed;
   inset:0;
-  z-index:1000;
+  z-index:999999;
   display:flex;
   align-items:stretch;
+  justify-content:flex-start;
+  width:100%;
+  height:100%;
+  box-sizing:border-box;
   background:rgba(0,20,30,.48);
   opacity:0;
   visibility:hidden;
@@ -1701,42 +1597,47 @@ body {
   transition:opacity .25s ease, visibility .25s ease;
 }
 
-.drawer-backdrop.aberto {
+/* Estado aberto */
+#drawerBackdrop.aberto {
   opacity:1;
   visibility:visible;
   pointer-events:auto;
 }
 
-.drawer-panel {
+/* Painel */
+#painelLateral {
+  position:relative;
   display:flex;
+  flex:0 0 auto;
   flex-direction:column;
   align-items:stretch;
-  flex:0 0 auto;
-  width:68vw;
-  max-width:68vw;
-  min-width:0;
+  width:420px;
+  max-width:88vw;
   height:100%;
-  max-height:100dvh;
+  max-height:100%;
   min-height:0;
+  min-width:0;
+  margin:0;
   padding:14px;
   gap:12px;
   box-sizing:border-box;
-  background:#f1f5f9;
   overflow-x:hidden;
   overflow-y:auto;
   overscroll-behavior:contain;
   scrollbar-width:thin;
+  background:#f1f5f9;
   border-radius:0 16px 16px 0;
-  transform:translateX(-100%);
+  transform:translate3d(-100%,0,0);
   transition:transform .28s ease;
 }
 
-.drawer-backdrop.aberto .drawer-panel {
-  transform:translateX(0);
+/* Entrada do painel */
+#drawerBackdrop.aberto #painelLateral {
+  transform:translate3d(0,0,0);
 }
 
 /* Cartões */
-.drawer-panel .panel {
+#painelLateral .panel {
   width:100%;
   min-width:0;
   box-sizing:border-box;
@@ -1748,7 +1649,7 @@ body {
 }
 
 /* Títulos */
-.drawer-panel .panel-title {
+#painelLateral .panel-title {
   display:flex;
   align-items:center;
   gap:9px;
@@ -1765,8 +1666,8 @@ body {
 }
 
 /* Calendário e reservas */
-.drawer-panel .calendar,
-.drawer-panel .reservations {
+#painelLateral .calendar,
+#painelLateral .reservations {
   display:flex;
   flex-direction:column;
   flex:0 0 auto;
@@ -1779,7 +1680,7 @@ body {
 }
 
 /* Mês */
-.drawer-panel .month {
+#painelLateral .month {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -1790,12 +1691,12 @@ body {
   font-weight:700;
 }
 
-.drawer-panel .month span {
+#painelLateral .month span {
   font-size:18px;
   font-weight:800;
 }
 
-.drawer-panel .month button {
+#painelLateral .month button {
   border:0;
   background:transparent;
   color:#17618b;
@@ -1805,20 +1706,16 @@ body {
   border-radius:7px;
 }
 
-.drawer-panel .month button:hover {
-  background:#e5eff8;
-}
-
 /* Semana e dias */
-.drawer-panel .week,
-.drawer-panel .days {
+#painelLateral .week,
+#painelLateral .days {
   display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr));
   text-align:center;
   gap:5px 2px;
 }
 
-.drawer-panel .week {
+#painelLateral .week {
   flex-shrink:0;
   margin-bottom:9px;
   color:#718096;
@@ -1826,7 +1723,7 @@ body {
   font-weight:700;
 }
 
-.drawer-panel .days {
+#painelLateral .days {
   grid-auto-rows:auto;
   flex:none;
   height:auto;
@@ -1835,7 +1732,7 @@ body {
   overflow:visible;
 }
 
-.drawer-panel .days button {
+#painelLateral .days button {
   justify-self:center;
   align-self:center;
   width:100%;
@@ -1851,12 +1748,8 @@ body {
   cursor:pointer;
 }
 
-.drawer-panel .days button:hover {
-  background:#e3edf7;
-}
-
-/* Lista de reservas */
-.drawer-panel .reservation-list {
+/* Reservas */
+#painelLateral .reservation-list {
   display:flex;
   flex-direction:column;
   gap:7px;
@@ -1867,7 +1760,7 @@ body {
   overflow:visible;
 }
 
-.drawer-panel .reservation {
+#painelLateral .reservation {
   display:flex;
   align-items:center;
   gap:10px;
@@ -1883,7 +1776,7 @@ body {
   font-weight:600;
 }
 
-.drawer-panel .reservation .ico {
+#painelLateral .reservation .ico {
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1897,7 +1790,7 @@ body {
 }
 
 /* Título das reservas */
-.drawer-panel .reservations > .panel-title {
+#painelLateral .reservations > .panel-title {
   display:flex;
   align-items:center;
   gap:7px;
@@ -1911,135 +1804,11 @@ body {
   font-size:clamp(11px,2.8vw,14px);
 }
 
-.drawer-panel .reservations > .panel-title .ico {
+#painelLateral .reservations > .panel-title .ico {
   flex:0 0 auto;
 }
 
-/* Celular vertical */
-@media (max-width:700px) and (orientation:portrait) {
-  .drawer-panel {
-    width:88vw;
-    max-width:380px;
-    padding:12px;
-    gap:10px;
-  }
-
-  .drawer-panel .month {
-    background:#f1f6fa;
-    border-radius:8px;
-    padding:9px 5px;
-    min-height:42px;
-    box-sizing:border-box;
-  }
-
-  .drawer-panel .week {
-    background:#eaf3f8;
-    border-radius:7px;
-    padding:10px 0;
-  }
-
-  .drawer-panel .days {
-    grid-auto-rows:36px;
-    gap:3px 1px;
-  }
-
-  .drawer-panel .days button {
-    width:30px;
-    height:30px;
-    aspect-ratio:auto;
-    font-size:13px;
-  }
-
-  .drawer-panel .reservation {
-    min-height:54px;
-  }
-}
-
-/* Celular horizontal */
-@media (orientation:landscape) and (max-height:500px) {
-  .drawer-panel {
-    width:min(42vw,420px);
-    max-width:88vw;
-    padding:10px;
-    gap:10px;
-  }
-
-  .drawer-panel .month {
-    min-height:38px;
-    padding:5px 8px;
-    margin:6px 0 8px;
-    background:#f1f6fa;
-    border-radius:8px;
-  }
-
-  .drawer-panel .week {
-    padding:7px 0;
-    margin-bottom:5px;
-    background:#eaf3f8;
-    border-radius:7px;
-  }
-
-  .drawer-panel .days {
-    grid-auto-rows:27px;
-  }
-
-  .drawer-panel .days button {
-    width:25px;
-    height:25px;
-    aspect-ratio:auto;
-    font-size:12px;
-  }
-
-  .drawer-panel .reservation {
-    min-height:48px;
-    padding:7px 9px;
-  }
-  }
-/* ==========================================
-   NEXUS — AJUSTE DEFINITIVO DO PAINEL NX
-   ========================================== */
-
-#drawerBackdrop {
-  position:fixed !important;
-  inset:0 !important;
-  z-index:99999 !important;
-  display:flex !important;
-  align-items:stretch !important;
-  justify-content:flex-start !important;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  background:rgba(0,20,30,.48);
-}
-
-#drawerBackdrop.aberto {
-  opacity:1 !important;
-  visibility:visible !important;
-  pointer-events:auto !important;
-}
-
-#painelLateral {
-  position:relative !important;
-  display:flex !important;
-  flex-direction:column !important;
-  flex:0 0 auto !important;
-  width:min(68vw,420px) !important;
-  max-width:88vw !important;
-  height:100% !important;
-  max-height:100dvh !important;
-  min-height:0 !important;
-  margin:0 !important;
-  overflow-x:hidden !important;
-  overflow-y:auto !important;
-  transform:translateX(-100%);
-  transition:transform .28s ease;
-}
-
-#drawerBackdrop.aberto #painelLateral {
-  transform:translateX(0) !important;
-  }
-/* PRESERVAR PAINÉIS LATERAIS DIREITOS */
-
+/* Painéis laterais direitos */
 .side.right {
   width:100%;
   min-width:0;
@@ -2059,56 +1828,90 @@ body {
   flex:0 0 49%;
   min-height:0;
 }
-/* ===== NEXUS — RECUPERAÇÃO DO NX NO CELULAR VERTICAL ===== */
 
+/* Celular vertical */
 @media (max-width:700px) and (orientation:portrait) {
-
-  #drawerBackdrop {
-    position:fixed !important;
-    inset:0 !important;
-    z-index:999999 !important;
-    width:100vw !important;
-    height:100dvh !important;
-    display:flex !important;
-    align-items:stretch !important;
-    justify-content:flex-start !important;
-  }
-
-  #drawerBackdrop.aberto {
-    opacity:1 !important;
-    visibility:visible !important;
-    pointer-events:auto !important;
-  }
-
   #painelLateral {
-    display:flex !important;
-    position:relative !important;
-    flex-direction:column !important;
-    flex:0 0 88vw !important;
-    width:88vw !important;
-    max-width:380px !important;
-    height:100% !important;
-    max-height:100dvh !important;
-    transform:translateX(-100%);
+    flex-basis:88vw;
+    width:88vw;
+    max-width:380px;
+    padding:12px;
+    gap:10px;
   }
 
-  #drawerBackdrop.aberto #painelLateral {
-    transform:translateX(0) !important;
+  #painelLateral .month {
+    background:#f1f6fa;
+    border-radius:8px;
+    padding:9px 5px;
+    min-height:42px;
+    box-sizing:border-box;
   }
-  }
-/* ===== TESTE REAL DE ORIENTAÇÃO ===== */
 
-@media (orientation:portrait) {
-  .screen {
-    filter: grayscale(1) !important;
+  #painelLateral .week {
+    background:#eaf3f8;
+    border-radius:7px;
+    padding:10px 0;
+  }
+
+  #painelLateral .days {
+    grid-auto-rows:36px;
+    gap:3px 1px;
+  }
+
+  #painelLateral .days button {
+    width:30px;
+    height:30px;
+    aspect-ratio:auto;
+    font-size:13px;
+  }
+
+  #painelLateral .reservation {
+    min-height:54px;
   }
 }
 
-@media (orientation:landscape) {
-  .screen {
-    filter: none !important;
+/* Celular horizontal */
+@media (orientation:landscape) and (max-height:500px) {
+  #painelLateral {
+    flex-basis:min(42vw,420px);
+    width:min(42vw,420px);
+    max-width:88vw;
+    padding:10px;
+    gap:10px;
   }
-}
+
+  #painelLateral .month {
+    min-height:38px;
+    padding:5px 8px;
+    margin:6px 0 8px;
+    background:#f1f6fa;
+    border-radius:8px;
+  }
+
+  #painelLateral .week {
+    padding:7px 0;
+    margin-bottom:5px;
+    background:#eaf3f8;
+    border-radius:7px;
+  }
+
+  #painelLateral .days {
+    grid-auto-rows:27px;
+  }
+
+  #painelLateral .days button {
+    width:25px;
+    height:25px;
+    aspect-ratio:auto;
+    font-size:12px;
+  }
+
+  #painelLateral .reservation {
+    min-height:48px;
+    padding:7px 9px;
+  }
+  }
+  
   
 </style>
 </head>
