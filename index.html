@@ -854,9 +854,11 @@ body {
   outline-offset:3px;
 }
 
-/* Painel principal: centro e coluna de avisos */
-.main {
-  grid-template-columns:minmax(0,1fr) minmax(220px,24%);
+/* Painel principal — somente telas maiores */
+@media (min-width:701px) and (min-height:501px) {
+  .main {
+    grid-template-columns:minmax(0,1fr) minmax(220px,24%);
+  }
 }
 
 .center,
