@@ -2348,6 +2348,7 @@ body {
 </div>
 
 <script>
+
 const dias = document.getElementById('days');
 const offset = new Date(2026,11,1).getDay();
 
@@ -2356,7 +2357,6 @@ for(let i=0;i<offset;i++) {
 }
 
 for(let n=1;n<=31;n++) {
-
   const b=document.createElement('button');
   b.textContent=n;
 
@@ -2365,18 +2365,15 @@ for(let n=1;n<=31;n++) {
   }
 
   b.addEventListener('click',()=>{
-
     dias.querySelectorAll('button').forEach(x=>{
       x.classList.remove('selected');
     });
 
     b.classList.add('selected');
-
   });
 
   dias.appendChild(b);
 }
-
 
 /* ===== PAINEL LATERAL NX ===== */
 
@@ -2385,102 +2382,45 @@ const painelLateral = document.getElementById('painelLateral');
 const drawerBackdrop = document.getElementById('drawerBackdrop');
 
 function abrirPainel() {
-
   drawerBackdrop.classList.add('aberto');
-
-  drawerBackdrop.style.setProperty(
-    'visibility','visible','important'
-  );
-
-  drawerBackdrop.style.setProperty(
-    'opacity','1','important'
-  );
-
-  drawerBackdrop.style.setProperty(
-    'pointer-events','auto','important'
-  );
-
-  painelLateral.style.setProperty(
-    'transform','translateX(0)','important'
-  );
-
   botaoNX.setAttribute('aria-expanded','true');
-
   document.body.style.overflow='hidden';
-
 }
 
 function fecharPainel() {
-
   drawerBackdrop.classList.remove('aberto');
-
-  drawerBackdrop.style.removeProperty('visibility');
-  drawerBackdrop.style.removeProperty('opacity');
-  drawerBackdrop.style.removeProperty('pointer-events');
-
-  painelLateral.style.removeProperty('transform');
-
   botaoNX.setAttribute('aria-expanded','false');
-
   document.body.style.overflow='';
-
-  }
+}
 
 botaoNX.addEventListener('click',()=>{
-
   if(drawerBackdrop.classList.contains('aberto')) {
-
     fecharPainel();
-
   } else {
-
     abrirPainel();
-
   }
-
 });
 
-botaoNX.addEventListener('click',()=>{
-
-  alert('CLIQUE NX DETECTADO');
-
-  console.log('NX clicado');
-  console.log('Backdrop:', drawerBackdrop);
-  console.log('Painel:', painelLateral);
-
-  abrirPainel();
-
-});{
-
+drawerBackdrop.addEventListener('click',(evento)=>{
   if(evento.target===drawerBackdrop) {
-
     fecharPainel();
-
   }
-
 });
 
 painelLateral.addEventListener('click',(evento)=>{
-
   evento.stopPropagation();
-
 });
 
 document.addEventListener('keydown',(evento)=>{
-
   if(evento.key==='Escape') {
-
     fecharPainel();
-
   }
-
 });
 
-
 function modulo(nome) {
-
   alert('O módulo '+nome+' será conectado às funcionalidades reais na próxima etapa.');
 }
+
 </script>
   <script>
 function alternarPainel(titulo) {
