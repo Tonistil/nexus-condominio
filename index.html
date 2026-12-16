@@ -1989,11 +1989,19 @@ body {
   font-size:12px;
   font-weight:700;
   cursor:pointer;
+  position:fixed;
 }
 
 .scale-menu button:hover {
   background:#d9f2f3;
   }
+  /* ===== NEXUS — ESCALA SOMENTE EM COMPUTADORES ===== */
+
+@media (max-width:700px) {
+  .scale-container {
+    display:none !important;
+  }
+}
   
 </style>
 </head>
