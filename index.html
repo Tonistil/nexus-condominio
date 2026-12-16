@@ -2388,6 +2388,22 @@ function abrirPainel() {
 
   drawerBackdrop.classList.add('aberto');
 
+  drawerBackdrop.style.setProperty(
+    'visibility','visible','important'
+  );
+
+  drawerBackdrop.style.setProperty(
+    'opacity','1','important'
+  );
+
+  drawerBackdrop.style.setProperty(
+    'pointer-events','auto','important'
+  );
+
+  painelLateral.style.setProperty(
+    'transform','translateX(0)','important'
+  );
+
   botaoNX.setAttribute('aria-expanded','true');
 
   document.body.style.overflow='hidden';
@@ -2398,11 +2414,17 @@ function fecharPainel() {
 
   drawerBackdrop.classList.remove('aberto');
 
+  drawerBackdrop.style.removeProperty('visibility');
+  drawerBackdrop.style.removeProperty('opacity');
+  drawerBackdrop.style.removeProperty('pointer-events');
+
+  painelLateral.style.removeProperty('transform');
+
   botaoNX.setAttribute('aria-expanded','false');
 
   document.body.style.overflow='';
 
-}
+  }
 
 botaoNX.addEventListener('click',()=>{
 
