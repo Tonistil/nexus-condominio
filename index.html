@@ -2262,7 +2262,110 @@ body {
     overflow-x: hidden;
   }
   }
-    
+
+/* ===== NEXUS — CALENDÁRIO E RESERVAS ===== */
+
+.drawer-panel .calendar,
+.drawer-panel .reservations {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Cabeçalho do mês */
+.drawer-panel .month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.drawer-panel .month span {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+}
+
+/* Dias da semana */
+.drawer-panel .week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  flex-shrink: 0;
+}
+
+/* Grade dos dias */
+.drawer-panel .days {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto;
+  flex: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.drawer-panel .days button {
+  justify-self: center;
+  align-self: center;
+  box-sizing: border-box;
+}
+
+/* Lista de reservas */
+.drawer-panel .reservation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.drawer-panel .reservation {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Celular na vertical */
+@media (max-width: 700px) and (orientation: portrait) {
+  .drawer-panel .days button {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .drawer-panel .reservation {
+    min-height: 54px;
+  }
+}
+
+/* Celular na horizontal */
+@media (orientation: landscape) and (max-height: 500px) {
+  .drawer-panel .days {
+    grid-auto-rows: 27px;
+  }
+
+  .drawer-panel .days button {
+    width: 25px;
+    height: 25px;
+    font-size: 12px;
+  }
+
+  .drawer-panel .reservation {
+    min-height: 48px;
+    padding: 7px 9px;
+  }
+  }
+  
   
 
 </style>
