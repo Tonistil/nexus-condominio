@@ -2096,17 +2096,17 @@ body {
     transform:translateX(0) !important;
   }
   }
-/* ===== TESTE DE ORIENTAÇÃO ===== */
+/* ===== TESTE REAL DE ORIENTAÇÃO ===== */
 
 @media (orientation:portrait) {
-  body {
-    background:red !important;
+  .screen {
+    filter: grayscale(1) !important;
   }
 }
 
 @media (orientation:landscape) {
-  body {
-    background:blue !important;
+  .screen {
+    filter: none !important;
   }
 }
   
