@@ -1911,7 +1911,6 @@ body {
     padding:7px 9px;
   }
   }
-/* ===== NEXUS — CONTROLE DE ESCALA ===== */
 
 /* ===== NEXUS — BOTÃO DE ESCALA COMPACTO ===== */
 
@@ -1995,13 +1994,15 @@ body {
 .scale-menu button:hover {
   background:#d9f2f3;
   }
-  /* ===== NEXUS — ESCALA SOMENTE EM COMPUTADORES ===== */
+/* ===== NEXUS — ESCALA SOMENTE EM COMPUTADORES ===== */
 
-@media (max-width:700px) {
+@media (max-width:700px),
+       (hover:none) and (pointer:coarse) {
+
   .scale-container {
     display:none !important;
   }
-}
+       }
   
 </style>
 </head>
@@ -2369,9 +2370,15 @@ function aplicarEscala(valor) {
 
   escalaAtual = valor;
 
-  if(window.innerWidth > 700) {
-    telaNexus.style.zoom = (valor / 100);
-  }
+  const computador =
+  window.innerWidth > 700 &&
+  window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+if(computador) {
+  telaNexus.style.zoom = valor / 100;
+} else {
+  telaNexus.style.zoom = 1;
+    }
 
   localStorage.setItem('nexusEscala', valor);
 
