@@ -2440,7 +2440,17 @@ botaoNX.addEventListener('click',()=>{
 
 });
 
-drawerBackdrop.addEventListener('click',(evento)=>{
+botaoNX.addEventListener('click',()=>{
+
+  alert('CLIQUE NX DETECTADO');
+
+  console.log('NX clicado');
+  console.log('Backdrop:', drawerBackdrop);
+  console.log('Painel:', painelLateral);
+
+  abrirPainel();
+
+});{
 
   if(evento.target===drawerBackdrop) {
 
