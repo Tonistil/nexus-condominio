@@ -1913,18 +1913,20 @@ body {
   }
 /* ===== NEXUS — CONTROLE DE ESCALA ===== */
 
+/* ===== NEXUS — BOTÃO DE ESCALA COMPACTO ===== */
+
 .scale-button {
-  width:27px;
-  height:27px;
+  width:22px;
+  height:22px;
   display:flex;
   align-items:center;
   justify-content:center;
   padding:0;
   border:0;
-  border-radius:6px;
+  border-radius:5px;
   background:transparent;
   color:#fff;
-  font-size:19px;
+  font-size:15px;
   cursor:pointer;
   flex-shrink:0;
 }
@@ -1933,13 +1935,15 @@ body {
   background:rgba(255,255,255,.25);
 }
 
-.scale-container {
+..scale-container {
   position:relative;
   display:flex;
   align-items:center;
+  justify-content:center;
   flex-shrink:0;
   z-index:999999;
-  }
+  margin:0 auto;
+}
   .scale-container:has(.scale-menu.aberto) {
   z-index:2147483647;
   }
