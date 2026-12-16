@@ -2096,27 +2096,18 @@ body {
     transform:translateX(0) !important;
   }
   }
-/* ===== TESTE DE ALCANCE GLOBAL ===== */
+/* ===== TESTE DE ORIENTAÇÃO ===== */
 
-#drawerBackdrop {
-  display:flex !important;
-  position:fixed !important;
-  inset:0 !important;
-  width:100vw !important;
-  height:100dvh !important;
-  z-index:999999 !important;
-  background:rgba(255,0,0,.75) !important;
-  opacity:1 !important;
-  visibility:visible !important;
-  pointer-events:auto !important;
+@media (orientation:portrait) {
+  body {
+    background:red !important;
+  }
 }
 
-#painelLateral {
-  display:flex !important;
-  width:85vw !important;
-  height:100% !important;
-  background:yellow !important;
-  transform:none !important;
+@media (orientation:landscape) {
+  body {
+    background:blue !important;
+  }
 }
   
 </style>
