@@ -2020,6 +2020,87 @@ body {
   }
 }
   
+/* ===== NEXUS — TELA DE UNIDADES ===== */
+
+.unidades-overlay {
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  background:rgba(0,20,30,.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+
+.unidades-painel {
+  width:min(850px,96vw);
+  max-height:90vh;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 15px 45px rgba(0,0,0,.3);
+}
+
+.unidades-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px;
+  background:#003d50;
+  color:#fff;
+}
+
+.unidades-header strong {
+  display:block;
+  font-size:19px;
+}
+
+.unidades-header small {
+  display:block;
+  margin-top:4px;
+  opacity:.8;
+}
+
+.unidades-header button {
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:24px;
+  cursor:pointer;
+}
+
+.unidades-conteudo {
+  padding:20px;
+  overflow-y:auto;
+}
+
+#buscaUnidades {
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #cbd5dc;
+  border-radius:9px;
+  font-size:15px;
+  outline:none;
+  box-sizing:border-box;
+}
+
+#buscaUnidades:focus {
+  border-color:#087e8b;
+  box-shadow:0 0 0 2px rgba(8,126,139,.12);
+}
+
+#resultadosUnidades {
+  margin-top:16px;
+}
+
+.unidades-overlay [hidden] {
+  display:none !important;
+}
+
+  
 </style>
 </head>
 <body>
@@ -2227,7 +2308,48 @@ body {
 
   </aside>
 </main>
+  
+<!-- ===== NEXUS — MÓDULO UNIDADES ===== -->
+<div id="telaUnidades" class="unidades-overlay" style="display:none">
 
+  <div class="unidades-painel">
+
+    <header class="unidades-header">
+      <div>
+        <strong>Unidades</strong>
+        <small>Consulta de unidades do condomínio</small>
+      </div>
+
+      <button type="button" onclick="fecharUnidades()">✕</button>
+    </header>
+
+    <div class="unidades-conteudo">
+
+      <input
+        type="search"
+        id="buscaUnidades"
+        placeholder="Buscar torre, apartamento ou nome do morador..."
+        oninput="pesquisarUnidades()"
+      >
+
+      <div id="resultadosUnidades">
+        <p>Digite para pesquisar unidades e moradores.</p>
+      </div>
+
+      <div id="detalhesUnidade" style="display:none">
+        <button type="button" onclick="voltarResultadosUnidades()">
+          ← Voltar aos resultados
+        </button>
+
+        <div id="dadosUnidade"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- ===== FIM DO MÓDULO UNIDADES ===== -->
+
+  
 <footer class="footer">
   NEXUS Condomínio · Gestão Operacional
 </footer>
@@ -2363,8 +2485,31 @@ document.addEventListener('keydown',(evento)=>{
   }
 });
 
+
 function modulo(nome) {
+
+  if (nome === 'Unidades') {
+    abrirUnidades();
+    return;
+  }
+
   alert('O módulo '+nome+' será conectado às funcionalidades reais na próxima etapa.');
+}
+
+function abrirUnidades() {
+  const tela = document.getElementById('telaUnidades');
+
+  tela.style.display = 'flex';
+
+  document.getElementById('buscaUnidades').focus();
+}
+
+function fecharUnidades() {
+  document.getElementById('telaUnidades').style.display = 'none';
+
+  document.getElementById('detalhesUnidade').style.display = 'none';
+  document.getElementById('resultadosUnidades').style.display = 'block';
+  document.getElementById('buscaUnidades').value = '';
 }
 
 </script>
